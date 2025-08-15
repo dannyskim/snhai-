@@ -1,0 +1,26 @@
+{
+  "name": "@snhai/infrastructure",
+  "version": "1.0.0",
+  "description": "SST infrastructure for tree API",
+  "scripts": {
+    "dev": "sst dev",
+    "deploy": "sst deploy && npm run deploy-frontend",
+    "deploy-frontend": "npm run build-frontend && npm run sync-frontend",
+    "build-frontend": "cd ../frontend && NODE_ENV=production pnpm run build",
+    "sync-frontend": "node deploy-frontend.js",
+    "remove": "sst remove",
+    "build": "tsc",
+    "clean": "rm -rf .sst dist"
+  },
+  "dependencies": {
+    "sst": "^2.41.0",
+    "@aws-cdk/aws-apigatewayv2-alpha": "2.99.1-alpha.0",
+    "@aws-cdk/aws-apigatewayv2-integrations-alpha": "2.99.1-alpha.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0",
+    "aws-cdk-lib": "2.99.1",
+    "constructs": "^10.0.0"
+  }
+}
